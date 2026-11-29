@@ -47,8 +47,8 @@ msgid "Architecture: "
 msgstr "Arquitectura: "
 
 msgctxt "#609"
-msgid "CoreELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
-msgstr "CoreELEC ha sido creado por un equipo global de entusiastas de Linux y Kodi que dedican su tiempo y esfuerzo a gestionar el proyecto, escribir código y proporcionar soporte. Nos divertimos haciéndolo. ¡Esperamos que te diviertas usándolo!"
+msgid "KodiELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
+msgstr "KodiELEC ha sido creado por un equipo global de entusiastas de Linux y Kodi que dedican su tiempo y esfuerzo a gestionar el proyecto, escribir código y proporcionar soporte. Nos divertimos haciéndolo. ¡Esperamos que te diviertas usándolo!"
 
 msgctxt "#610"
 msgid "[B]Support[/B] is provided via our forum:[CR]https://discourse.coreelec.org[CR][CR][B]Documentation[/B] can be read at our website:[CR]https://coreelec.org[CR][CR][B]Wiki[/B] can be read at our website:[CR]https://wiki.coreelec.org[CR][CR][B]Code[/B] can be found on GitHub:[CR]https://github.com/CoreELEC[CR][CR]"
@@ -123,8 +123,8 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "Activar para habilitar el servicio Bluetooth"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
-msgstr "Enviar información de depuración de CoreELEC sin registros a https://paste.coreelec.org y mostrar la URL corta"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgstr "Enviar información de depuración de KodiELEC sin registros a https://paste.coreelec.org y mostrar la URL corta"
 
 msgctxt "#722"
 msgid "Create a tar archive containing all @DISTRONAME@ and Kodi configuration settings, databases and thumbnail content. Backup files will be stored in /storage/backup/"
@@ -1164,8 +1164,8 @@ msgid "** SAFE MODE! ** SAFE MODE! ** SAFE MODE! **"
 msgstr "** ¡MODO SEGURO! ** ¡MODO SEGURO! ** ¡MODO SEGURO! **"
 
 msgctxt "#32394"
-msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > CoreELEC > System > Submit Log."
-msgstr "@DISTRONAME@ se ha iniciado temporalmente en modo seguro debido a repetidos fallos de Kodi.[CR][CR]Ahora puede investigar la causa de los fallos activando SSH o Samba.[CR][CR]Se puede acceder a su instalación original de Kodi a través de \"/storage/.kodi.FAILED\" y el recurso compartido de Samba \"Kodi-Failed\".[CR][CR]Al reiniciar, volverá a su instalación original de Kodi.[CR][CR]Vaya a https://discourse.coreelec.org si necesita más ayuda. Cuando publique en el foro, incluya el enlace a su registro de errores, que puede ver haciendo clic en la opción de registro de errores en Ajustes > CoreELEC > Sistema > Enviar registro."
+msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > KodiELEC > System > Submit Log."
+msgstr "@DISTRONAME@ se ha iniciado temporalmente en modo seguro debido a repetidos fallos de Kodi.[CR][CR]Ahora puede investigar la causa de los fallos activando SSH o Samba.[CR][CR]Se puede acceder a su instalación original de Kodi a través de \"/storage/.kodi.FAILED\" y el recurso compartido de Samba \"Kodi-Failed\".[CR][CR]Al reiniciar, volverá a su instalación original de Kodi.[CR][CR]Vaya a https://discourse.coreelec.org si necesita más ayuda. Cuando publique en el foro, incluya el enlace a su registro de errores, que puede ver haciendo clic en la opción de registro de errores en Ajustes > KodiELEC > Sistema > Enviar registro."
 
 msgctxt "#32395"
 msgid "Firewall"
@@ -1404,3 +1404,172 @@ msgstr "Clave de control de acceso"
 msgctxt "#33530"
 msgid "Connection name"
 msgstr "Nombre de la conexión"
+
+msgctxt "#32970"
+msgid "USB storage"
+msgstr "Almacenamiento USB"
+
+msgctxt "#32971"
+msgid "No USB devices detected"
+msgstr "No se detectaron dispositivos USB"
+
+msgctxt "#32973"
+msgid "Device unavailable or could not be inspected."
+msgstr "Dispositivo no disponible o no se pudo consultar."
+
+msgctxt "#32974"
+msgid "Tvheadend volume identifier present"
+msgstr "Contiene un identificador de volumen de Tvheadend"
+
+msgctxt "#32975"
+msgid "View details"
+msgstr "Ver detalles"
+
+msgctxt "#32976"
+msgid "Check partition for formatting"
+msgstr "Comprobar partición para formateo"
+
+msgctxt "#32977"
+msgid "This USB device has no partitions."
+msgstr "Este USB no tiene particiones."
+
+msgctxt "#32978"
+msgid "Available formatters"
+msgstr "Formateadores disponibles"
+
+msgctxt "#32979"
+msgid "None"
+msgstr "Ninguno"
+
+msgctxt "#32980"
+msgid "Blocked: the disk contains a system mount."
+msgstr "Bloqueado: el disco contiene un montaje del sistema."
+
+msgctxt "#32981"
+msgid "Blocked: the partition is read-only or its status is unknown."
+msgstr "Bloqueado: la partición es de solo lectura o su estado es desconocido."
+
+msgctxt "#32982"
+msgid "Blocked: another block device is using the partition."
+msgstr "Bloqueado: otro dispositivo de bloques está usando la partición."
+
+msgctxt "#32983"
+msgid "Preflight checks passed. No changes were made."
+msgstr "Comprobaciones preliminares superadas. No se han hecho cambios."
+
+msgctxt "#32984"
+msgid "Format partition"
+msgstr "Formatear partición"
+
+msgctxt "#32985"
+msgid "Formatting could not be completed or verified. Check the partition status."
+msgstr "No se pudo completar o verificar el formateo. Comprueba el estado de la partición."
+
+msgctxt "#32986"
+msgid "This erases all data on the selected partition."
+msgstr "Se borrarán todos los datos de la partición seleccionada."
+
+msgctxt "#32987"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "#32988"
+msgid "Erase and format"
+msgstr "Borrar y formatear"
+
+msgctxt "#32989"
+msgid "USB ready: {}"
+msgstr "USB listo: {}"
+
+msgctxt "#32990"
+msgid "Formatting partition…"
+msgstr "Formateando la partición…"
+
+msgctxt "#32991"
+msgid "Verifying {}…"
+msgstr "Verificando {}…"
+
+msgctxt "#32992"
+msgid "Mounting USB…"
+msgstr "Montando el USB…"
+
+msgctxt "#32993"
+msgid "{} verified, but the USB could not be mounted automatically. Reconnect the USB to retry."
+msgstr "Se verificó el formato {}, pero falló el montaje automático. Vuelve a conectar el USB para reintentarlo."
+
+msgctxt "#32994"
+msgid "Checking and unmounting USB…"
+msgstr "Comprobando y desmontando el USB…"
+
+msgctxt "#32995"
+msgid "The partition is still mounted. Stop any recordings and close files using the USB before trying again."
+msgstr "La partición sigue montada. Detén las grabaciones y cierra los archivos que usen el USB antes de reintentar."
+
+msgctxt "#32996"
+msgid "The partition is mounted. Formatting will try to unmount it first."
+msgstr "La partición está montada. Se intentará desmontar antes de formatearla."
+
+msgctxt "#32997"
+msgid "Select filesystem"
+msgstr "Elige el sistema de archivos"
+
+msgctxt "#33000"
+msgid "Clean"
+msgstr "Limpiar"
+
+msgctxt "#33004"
+msgid "Not mounted"
+msgstr "Sin montar"
+
+msgctxt "#33005"
+msgid "All files and folders on this partition will be deleted. The filesystem and drive ID will be kept."
+msgstr "Se borrarán los archivos y carpetas de esta partición. Se conservarán el formato y el identificador del USB."
+
+msgctxt "#33006"
+msgid "Deleting files and folders…"
+msgstr "Borrando archivos y carpetas…"
+
+msgctxt "#33007"
+msgid "Cleanup completed, but the USB could not be mounted. Reconnect it to retry."
+msgstr "Limpieza terminada, pero el USB no se pudo montar. Vuelve a conectarlo para reintentar."
+
+msgctxt "#33008"
+msgid "Cleanup could not be completed. Some files may already have been deleted. Check the USB."
+msgstr "No se pudo completar la limpieza. Es posible que se hayan borrado algunos archivos. Comprueba el USB."
+
+msgctxt "#33010"
+msgid "This filesystem is not supported for cleanup."
+msgstr "El sistema de archivos de esta partición no admite la limpieza."
+
+msgctxt "#33011"
+msgid "USB cleaned and mounted: {}"
+msgstr "USB limpio y montado: {}"
+
+msgctxt "#33016"
+msgid "Size: {}"
+msgstr "Tamaño: {}"
+
+
+msgctxt "#33018"
+msgid "Available: {}"
+msgstr "Disponible: {}"
+
+msgctxt "#33019"
+msgid "Format: {}"
+msgstr "Formato: {}"
+
+msgctxt "#33022"
+msgid "Select a USB partition to clean it or change its filesystem."
+msgstr "Selecciona una partición USB para limpiarla o cambiar su formato."
+
+msgctxt "#33023"
+msgid "Eject USB"
+msgstr "Expulsar USB"
+
+msgctxt "#33024"
+msgid "You can safely remove {}."
+msgstr "Ya puedes retirar {}."
+
+msgctxt "#33025"
+msgid "The USB could not be ejected safely. Close files and stop recordings before trying again."
+msgstr "No se pudo expulsar el USB de forma segura. Cierra los archivos y detén las grabaciones antes de volver a intentarlo."

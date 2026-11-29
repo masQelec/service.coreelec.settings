@@ -121,8 +121,8 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "Defina como ON para habilitar o serviço de Bluetooth"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
-msgstr "Envia logs com informações de debug do CoreELEC para https://paste.coreelec.org, e exibe a URL curta"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgstr "Envia logs com informações de debug do KodiELEC para https://paste.coreelec.org, e exibe a URL curta"
 
 msgctxt "#722"
 msgid ""

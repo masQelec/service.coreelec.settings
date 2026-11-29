@@ -4,6 +4,7 @@
 # Copyright (C) 2018-present Team CoreELEC (https://coreelec.org)
 
 ADDON_NAME=service.coreelec.settings
+ADDON_DISPLAY_DISTRO=KodiELEC
 
 SHELL=/bin/bash
 BUILDDIR=build
@@ -33,7 +34,7 @@ $(BUILDDIR)/$(ADDON_NAME): $(BUILDDIR)/$(ADDON_NAME)/resources
 	cp addon.xml $(BUILDDIR)/$(ADDON_NAME)
 	sed -e "s,@ADDONNAME@,$(ADDON_NAME),g" \
 	    -e "s,@ADDONVERSION@,$(ADDON_VERSION),g" \
-	    -e "s,@DISTRONAME@,$(DISTRONAME),g" \
+	    -e "s,@DISTRONAME@,$(ADDON_DISPLAY_DISTRO),g" \
 	    -i $(BUILDDIR)/$(ADDON_NAME)/addon.xml
 	cp changelog.txt $(BUILDDIR)/$(ADDON_NAME)
 
@@ -48,6 +49,8 @@ $(BUILDDIR)/$(ADDON_NAME)/resources/skins: $(BUILDDIR)/$(ADDON_NAME)/resources/s
 	sed -e "s,button_focus,$(BUTTON_FOCUS_COLOR),g" -i $(BUILDDIR)/$(ADDON_NAME)/resources/skins/Default/1080i/*
 	mkdir -p $(BUILDDIR)/$(ADDON_NAME)/resources/skins/skin.estuary/xml
 	cp -R skins/Default/1080i/* $(BUILDDIR)/$(ADDON_NAME)/resources/skins/skin.estuary/xml
+	sed -i '/<!-- Default start -->/,/<!-- Default end -->/d' $(BUILDDIR)/$(ADDON_NAME)/resources/skins/skin.estuary/xml/service-CoreELEC-Settings-mainWindow.xml
+	sed -i '/<!-- Estuary start -->/,/<!-- Estuary end -->/d' $(BUILDDIR)/$(ADDON_NAME)/resources/skins/Default/1080i/service-CoreELEC-Settings-mainWindow.xml
 
 $(BUILDDIR)/$(ADDON_NAME)/resources/skins/Default/media:
 	mkdir -p $(BUILDDIR)/$(ADDON_NAME)/resources/skins/Default/media
@@ -58,7 +61,7 @@ $(BUILDDIR)/$(ADDON_NAME)/resources/skins/Default/media:
 $(BUILDDIR)/$(ADDON_NAME)/resources/language:
 	mkdir -p $(BUILDDIR)/$(ADDON_NAME)/resources/language
 	cp -R language/* $(BUILDDIR)/$(ADDON_NAME)/resources/language
-	sed -e "s,@DISTRONAME@,$(DISTRONAME),g" \
+	sed -e "s,@DISTRONAME@,$(ADDON_DISPLAY_DISTRO),g" \
 	    -e "s,@ROOT_PASSWORD@,$(ROOT_PASSWORD),g" \
 	    -i $(BUILDDIR)/$(ADDON_NAME)/resources/language/*/*.po
 

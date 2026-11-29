@@ -45,7 +45,7 @@ msgid "Architecture: "
 msgstr ""
 
 msgctxt "#609"
-msgid "CoreELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
+msgid "KodiELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
 msgstr ""
 
 msgctxt "#610"
@@ -121,7 +121,7 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr ""
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
 msgstr ""
 
 msgctxt "#722"
@@ -1162,7 +1162,7 @@ msgid "** SAFE MODE! ** SAFE MODE! ** SAFE MODE! **"
 msgstr ""
 
 msgctxt "#32394"
-msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > CoreELEC > System > Submit Log."
+msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > KodiELEC > System > Submit Log."
 msgstr ""
 
 msgctxt "#32395"
@@ -1400,4 +1400,173 @@ msgstr ""
 
 msgctxt "#33530"
 msgid "Connection name"
+msgstr ""
+
+msgctxt "#32970"
+msgid "USB storage"
+msgstr ""
+
+msgctxt "#32971"
+msgid "No USB devices detected"
+msgstr ""
+
+msgctxt "#32973"
+msgid "Device unavailable or could not be inspected."
+msgstr ""
+
+msgctxt "#32974"
+msgid "Tvheadend volume identifier present"
+msgstr ""
+
+msgctxt "#32975"
+msgid "View details"
+msgstr ""
+
+msgctxt "#32976"
+msgid "Check partition for formatting"
+msgstr ""
+
+msgctxt "#32977"
+msgid "This USB device has no partitions."
+msgstr ""
+
+msgctxt "#32978"
+msgid "Available formatters"
+msgstr ""
+
+msgctxt "#32979"
+msgid "None"
+msgstr ""
+
+msgctxt "#32980"
+msgid "Blocked: the disk contains a system mount."
+msgstr ""
+
+msgctxt "#32981"
+msgid "Blocked: the partition is read-only or its status is unknown."
+msgstr ""
+
+msgctxt "#32982"
+msgid "Blocked: another block device is using the partition."
+msgstr ""
+
+msgctxt "#32983"
+msgid "Preflight checks passed. No changes were made."
+msgstr ""
+
+msgctxt "#32984"
+msgid "Format partition"
+msgstr ""
+
+msgctxt "#32985"
+msgid "Formatting could not be completed or verified. Check the partition status."
+msgstr ""
+
+msgctxt "#32986"
+msgid "This erases all data on the selected partition."
+msgstr ""
+
+msgctxt "#32987"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#32988"
+msgid "Erase and format"
+msgstr ""
+
+msgctxt "#32989"
+msgid "USB ready: {}"
+msgstr ""
+
+msgctxt "#32990"
+msgid "Formatting partition…"
+msgstr ""
+
+msgctxt "#32991"
+msgid "Verifying {}…"
+msgstr ""
+
+msgctxt "#32992"
+msgid "Mounting USB…"
+msgstr ""
+
+msgctxt "#32993"
+msgid "{} verified, but the USB could not be mounted automatically. Reconnect the USB to retry."
+msgstr ""
+
+msgctxt "#32994"
+msgid "Checking and unmounting USB…"
+msgstr ""
+
+msgctxt "#32995"
+msgid "The partition is still mounted. Stop any recordings and close files using the USB before trying again."
+msgstr ""
+
+msgctxt "#32996"
+msgid "The partition is mounted. Formatting will try to unmount it first."
+msgstr ""
+
+msgctxt "#32997"
+msgid "Select filesystem"
+msgstr ""
+
+msgctxt "#33000"
+msgid "Clean"
+msgstr ""
+
+msgctxt "#33004"
+msgid "Not mounted"
+msgstr ""
+
+msgctxt "#33005"
+msgid "All files and folders on this partition will be deleted. The filesystem and drive ID will be kept."
+msgstr ""
+
+msgctxt "#33006"
+msgid "Deleting files and folders…"
+msgstr ""
+
+msgctxt "#33007"
+msgid "Cleanup completed, but the USB could not be mounted. Reconnect it to retry."
+msgstr ""
+
+msgctxt "#33008"
+msgid "Cleanup could not be completed. Some files may already have been deleted. Check the USB."
+msgstr ""
+
+msgctxt "#33010"
+msgid "This filesystem is not supported for cleanup."
+msgstr ""
+
+msgctxt "#33011"
+msgid "USB cleaned and mounted: {}"
+msgstr ""
+
+msgctxt "#33016"
+msgid "Size: {}"
+msgstr ""
+
+
+msgctxt "#33018"
+msgid "Available: {}"
+msgstr ""
+
+msgctxt "#33019"
+msgid "Format: {}"
+msgstr ""
+
+msgctxt "#33022"
+msgid "Select a USB partition to clean it or change its filesystem."
+msgstr ""
+
+msgctxt "#33023"
+msgid "Eject USB"
+msgstr ""
+
+msgctxt "#33024"
+msgid "You can safely remove {}."
+msgstr ""
+
+msgctxt "#33025"
+msgid "The USB could not be ejected safely. Close files and stop recordings before trying again."
 msgstr ""

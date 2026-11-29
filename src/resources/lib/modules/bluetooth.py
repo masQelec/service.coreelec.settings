@@ -528,13 +528,8 @@ class bluetooth:
                     },
                 }
 
-            rebuildList = 0
             self.dbusDevices = self.get_devices()
-            for dbusDevice in self.dbusDevices:
-                rebuildList = 1
-                self.oe.winOeMain.getControl(int(self.oe.listObject['btlist'])).reset()
-                self.clear_list()
-                break
+            newItems = {}
             for dbusDevice in self.dbusDevices:
                 dictProperties = {}
                 apName = ''
@@ -563,13 +558,9 @@ class bluetooth:
                         if properties[prop]['type'] == 4:
                             value = str(int(value))
                         dictProperties[name] = value
-                if rebuildList == 1:
-                    self.listItems[dbusDevice] = self.oe.winOeMain.addConfigItem(apName, dictProperties, self.oe.listObject['btlist'])
-                else:
-                    if self.listItems[dbusDevice] != None:
-                        self.listItems[dbusDevice].setLabel(apName)
-                        for dictProperty in dictProperties:
-                            self.listItems[dbusDevice].setProperty(dictProperty, dictProperties[dictProperty])
+                newItems[dbusDevice] = self.oe.winOeMain.createConfigItem(apName, dictProperties)
+            self.oe.winOeMain.replaceConfigItems(self.oe.listObject['btlist'], list(newItems.values()))
+            self.listItems = newItems
             self.oe.dbg_log('bluetooth::menu_connections', 'exit_function', self.oe.LOGDEBUG)
         except Exception as e:
             self.oe.dbg_log('bluetooth::menu_connections', 'ERROR: (' + repr(e) + ')', self.oe.LOGERROR)

@@ -11,7 +11,7 @@ import os
 import time
 import re
 from xml.dom import minidom
-from threading import Thread
+from threading import RLock, Thread
 
 xbmcDialog = xbmcgui.Dialog()
 
@@ -34,12 +34,14 @@ class mainWindow(xbmcgui.WindowXMLDialog):
         self.guiList = 1100
         self.guiNetList = 1200
         self.guiBtList = 1300
+        self.guiUsbList = 1600
         self.guiOther = 1900
         self.guiLists = [
             1000,
             1100,
             1200,
             1300,
+            self.guiUsbList,
             ]
         self.buttons = {
             1: {
@@ -58,76 +60,85 @@ class mainWindow(xbmcgui.WindowXMLDialog):
         self.oe = kwargs['oeMain']
         self.lastGuiList = -1
         self.lastListType = -1
+        self.categoryPositions = {}
+        self.menuItems = []
+        self.menuLock = RLock()
+        self.lastModul = None
+        self.settingRowProperties = []
         if 'isChild' in kwargs:
             self.isChild = True
         pass
 
     def onInit(self):
+        self.clearProperty('PanelReady')
         self.visible = True
         try:
-            if self.isChild:
-                self.setFocusId(self.guiMenList)
-                self.onFocus(self.guiMenList)
-                return
-            self.oe.set_busy(1)
-            self.setProperty('arch', self.oe.ARCHITECTURE)
-            self.setProperty('distri', self.oe.DISTRIBUTION)
-            self.setProperty('version', self.oe.VERSION)
-            self.setProperty('build', self.oe.BUILD)
-            self.oe.winOeMain = self
-            for strModule in sorted(self.oe.dictModules, key=lambda x: list(self.oe.dictModules[x].menu.keys())):
-                module = self.oe.dictModules[strModule]
-                self.oe.dbg_log('init module', strModule, self.oe.LOGDEBUG)
-                if module.ENABLED:
-                    if hasattr(module, 'do_init'):
-                        Thread(target=module.do_init(), args=()).start()
-                    for men in module.menu:
-                        if 'listTyp' in module.menu[men] and 'menuLoader' in module.menu[men]:
-                            dictProperties = {
-                                'modul': strModule,
-                                'listTyp': self.oe.listObject[module.menu[men]['listTyp']],
-                                'menuLoader': module.menu[men]['menuLoader'],
-                                }
-                            if 'InfoText' in module.menu[men]:
-                                dictProperties['InfoText'] = self.oe._(module.menu[men]['InfoText'])
-                            self.addMenuItem(module.menu[men]['name'], dictProperties)
-            self.setFocusId(self.guiMenList)
+            if not self.isChild:
+                self.oe.set_busy(1)
+                self.menuItems.clear()
+                self.setProperty('arch', self.oe.ARCHITECTURE)
+                self.setProperty('distri', self.oe.DISTRIBUTION)
+                self.setProperty('version', self.oe.VERSION)
+                self.setProperty('build', self.oe.BUILD)
+                self.oe.winOeMain = self
+                for strModule in sorted(self.oe.dictModules, key=lambda x: list(self.oe.dictModules[x].menu.keys())):
+                    module = self.oe.dictModules[strModule]
+                    self.oe.dbg_log('init module', strModule, self.oe.LOGDEBUG)
+                    if module.ENABLED:
+                        if hasattr(module, 'do_init'):
+                            Thread(target=module.do_init(), args=()).start()
+                        for men in module.menu:
+                            if 'listTyp' in module.menu[men] and 'menuLoader' in module.menu[men]:
+                                dictProperties = {
+                                    'modul': strModule,
+                                    'listTyp': self.oe.listObject[module.menu[men]['listTyp']],
+                                    'menuLoader': module.menu[men]['menuLoader'],
+                                    }
+                                if 'InfoText' in module.menu[men]:
+                                    dictProperties['InfoText'] = self.oe._(module.menu[men]['InfoText'])
+                                self.addMenuItem(module.menu[men]['name'], dictProperties)
+            self.lastMenu = -1
+            self.replaceConfigItems(self.guiMenList, self.menuItems)
             self.onFocus(self.guiMenList)
-            self.oe.set_busy(0)
+            self.setProperty('PanelReady', '1')
+            self.setFocusId(self.guiMenList)
         except Exception as e:
-            self.oe.set_busy(0)
             self.oe.dbg_log('oeWindows.mainWindow::onInit', 'ERROR: (' + repr(e) + ')')
+            self.visible = False
+            self.close()
+        finally:
+            if not self.isChild:
+                self.oe.set_busy(0)
 
-    def addMenuItem(self, strName, dictProperties):
-        try:
-            lstItem = xbmcgui.ListItem(label=self.oe._(strName))
-            for strProp in dictProperties:
-                lstItem.setProperty(strProp, str(dictProperties[strProp]))
-            self.getControl(self.guiMenList).addItem(lstItem)
-        except Exception as e:
-            self.oe.dbg_log('oeWindows.mainWindow::addMenuItem(' + str(strName) + ')', 'ERROR: (' + repr(e) + ')')
+    def addMenuItem(self, name, properties):
+        self.menuItems.append(self.createConfigItem(self.oe._(name), properties))
 
-    def addConfigItem(self, strName, dictProperties, strType):
-        try:
-            lstItem = xbmcgui.ListItem(label=strName)
-            for strProp in dictProperties:
-                lstItem.setProperty(strProp, str(dictProperties[strProp]))
-            self.getControl(int(strType)).addItem(lstItem)
-            return lstItem
-        except Exception as e:
-            self.oe.dbg_log('oeWindows.mainWindow::addConfigItem(' + strName + ')', 'ERROR: (' + repr(e) + ')')
+    @staticmethod
+    def createConfigItem(name, properties):
+        item = xbmcgui.ListItem(label=name, offscreen=True)
+        for key, value in properties.items():
+            item.setProperty(key, str(value))
+        return item
+
+    def replaceConfigItems(self, controlId, items):
+        control = self.getControl(int(controlId))
+        control.reset()
+        if items:
+            control.addItems(items)
 
     def build_menu(self, struct, fltr=[], optional='0'):
         try:
-            self.getControl(1100).reset()
             m_menu = []
             for category in sorted(struct, key=lambda x: struct[x]['order']):
                 if not 'hidden' in struct[category]:
                     if fltr == []:
                         m_entry = {}
                         m_entry['name'] = self.oe._(struct[category]['name'])
-                        m_entry['properties'] = {'typ': 'separator'}
-                        m_entry['list'] = 1100
+                        m_entry['properties'] = {
+                            'typ': 'separator',
+                            'category': category,
+                            'groupDivider': '1' if m_menu else '0',
+                            }
                         m_menu.append(m_entry)
                     else:
                         if category not in fltr:
@@ -157,17 +168,38 @@ class mainWindow(xbmcgui.WindowXMLDialog):
                             if not 'parent' in setting:
                                 m_entry['name'] = name
                                 m_entry['properties'] = dictProperties
-                                m_entry['list'] = 1100
                                 m_menu.append(m_entry)
                             else:
                                 if struct[category]['settings'][setting['parent']['entry']]['value'] in setting['parent']['value']:
                                     if not 'optional' in setting or 'optional' in setting and optional != '0':
                                         m_entry['name'] = name
                                         m_entry['properties'] = dictProperties
-                                        m_entry['list'] = 1100
                                         m_menu.append(m_entry)
-            for m_entry in m_menu:
-                self.addConfigItem(m_entry['name'], m_entry['properties'], m_entry['list'])
+            control = self.getControl(self.guiList)
+            current = [control.getListItem(index) for index in range(control.size())]
+            identity = ('category', 'entry', 'typ')
+            currentKeys = [tuple(item.getProperty(key) for key in identity) for item in current]
+            newKeys = [tuple(str(row['properties'].get(key, '')) for key in identity) for row in m_menu]
+            if currentKeys == newKeys:
+                for item, row, previousKeys in zip(current, m_menu, self.settingRowProperties):
+                    if item.getLabel() != row['name']:
+                        item.setLabel(row['name'])
+                    properties = row['properties']
+                    for key in previousKeys | properties.keys():
+                        value = str(properties.get(key, ''))
+                        if item.getProperty(key) != value:
+                            item.setProperty(key, value)
+            else:
+                items = [self.createConfigItem(row['name'], row['properties']) for row in m_menu]
+                position = control.getSelectedPosition()
+                if 0 <= position < len(currentKeys):
+                    selectedKey = currentKeys[position]
+                    if selectedKey in newKeys:
+                        position = newKeys.index(selectedKey)
+                self.replaceConfigItems(self.guiList, items)
+                if items and position >= 0:
+                    control.selectItem(min(position, len(items) - 1))
+            self.settingRowProperties = [set(row['properties']) for row in m_menu]
         except Exception as e:
             self.oe.dbg_log('oeWindows.mainWindow::build_menu', 'ERROR: (' + repr(e) + ')')
 
@@ -191,45 +223,40 @@ class mainWindow(xbmcgui.WindowXMLDialog):
         try:
             focusId = self.getFocusId()
             actionId = int(action.getId())
-            if focusId == 2222:
-                if actionId == 61453:
-                    return
+            if focusId == 2222 and actionId == 61453:
+                return
             if actionId in self.oe.CANCEL:
                 self.visible = False
                 self.close()
-            if focusId == self.guiList:
-                curPos = self.getControl(focusId).getSelectedPosition()
-                listSize = self.getControl(focusId).size()
-                newPos = curPos
-                nextItem = self.getControl(focusId).getListItem(newPos)
-                if (curPos != self.lastGuiList or nextItem.getProperty('typ') == 'separator') and actionId in [
-                    2,
-                    3,
-                    4,
-                    ]:
-                    while nextItem.getProperty('typ') == 'separator':
-                        if actionId == 2:
-                            newPos = newPos + 1
-                        if actionId == 3:
-                            newPos = newPos - 1
-                        if actionId == 4:
-                            newPos = newPos + 1
-                        if newPos <= 0:
-                            newPos = listSize - 1
-                        if newPos >= listSize:
-                            newPos = 0
-                        nextItem = self.getControl(focusId).getListItem(newPos)
-                    self.lastGuiList = newPos
-                    self.getControl(focusId).selectItem(newPos)
-                    self.setProperty('InfoText', nextItem.getProperty('InfoText'))
+                return
             if focusId == self.guiMenList:
-                self.setFocusId(focusId)
+                self.onFocus(focusId)
+            elif focusId == self.guiList:
+                if actionId == 3:
+                    self.selectSetting(-1)
+                self.onFocus(focusId)
+            elif focusId in self.guiLists:
+                self.onFocus(focusId)
         except Exception as e:
             self.oe.dbg_log('oeWindows.mainWindow::onAction(' + str(action) + ')', 'ERROR: (' + repr(e) + ')')
-            if actionId in self.oe.CANCEL:
-                self.close()
+
+    def selectSetting(self, direction):
+        control = self.getControl(self.guiList)
+        size = control.size()
+        position = max(0, control.getSelectedPosition())
+        for offset in range(size):
+            index = (position + direction * offset) % size
+            if control.getListItem(index).getProperty('typ') != 'separator':
+                if index != position:
+                    control.selectItem(index)
+                return True
+        return False
 
     def onClick(self, controlID):
+        with self.menuLock:
+            self.handleClick(controlID)
+
+    def handleClick(self, controlID):
         self.oe.dbg_log('oeWindows::onClick', 'enter_function', self.oe.LOGDEBUG)
         try:
             for btn in self.buttons:
@@ -240,11 +267,19 @@ class mainWindow(xbmcgui.WindowXMLDialog):
                         if getattr(self.oe.dictModules[modul], action)() == 'close':
                             self.close()
                         return
+            if controlID == self.guiMenList:
+                self.onFocus(controlID)
+                if self.lastListType in self.guiLists and self.getControl(self.lastListType).size():
+                    self.setFocusId(self.lastListType)
+                return
             if controlID in self.guiLists:
-                selectedPosition = self.getControl(controlID).getSelectedPosition()
                 selectedMenuItem = self.getControl(self.guiMenList).getSelectedItem()
                 selectedItem = self.getControl(controlID).getSelectedItem()
+                if selectedItem is None or selectedMenuItem is None:
+                    return
                 strTyp = selectedItem.getProperty('typ')
+                if strTyp == 'separator':
+                    return
                 strValue = selectedItem.getProperty('value')
                 if strTyp == 'multivalue':
                     items1 = []
@@ -271,8 +306,9 @@ class mainWindow(xbmcgui.WindowXMLDialog):
                     select_window = xbmcgui.Dialog()
                     title = selectedItem.getProperty('menuname')
                     result = select_window.select(title, items1)
-                    if result >= 0:
-                        selectedItem.setProperty('value', items2[result])
+                    if result < 0:
+                        return
+                    selectedItem.setProperty('value', items2[result])
                 elif strTyp == 'text':
                     xbmcKeyboard = xbmc.Keyboard(strValue)
                     result_is_valid = False
@@ -290,19 +326,19 @@ class mainWindow(xbmcgui.WindowXMLDialog):
                         selectedItem.setProperty('value', xbmcKeyboard.getText())
                 elif strTyp == 'file':
                     xbmcDialog = xbmcgui.Dialog()
-                    returnValue = xbmcDialog.browse(1, 'CoreELEC', 'files', '', False, False, '/')
+                    returnValue = xbmcDialog.browse(1, 'KodiELEC', 'files', '', False, False, '/')
                     if returnValue != '' and returnValue != '/':
                         selectedItem.setProperty('value', str(returnValue))
                 elif strTyp == 'folder':
                     xbmcDialog = xbmcgui.Dialog()
-                    returnValue = xbmcDialog.browse(0, 'CoreELEC', 'files', '', False, False, '/storage')
+                    returnValue = xbmcDialog.browse(0, 'KodiELEC', 'files', '', False, False, '/storage')
                     if returnValue != '' and returnValue != '/':
                         selectedItem.setProperty('value', str(returnValue))
                 elif strTyp == 'ip':
                     if strValue == '':
                         strValue = '0.0.0.0'
                     xbmcDialog = xbmcgui.Dialog()
-                    returnValue = xbmcDialog.numeric(3, 'CoreELEC', strValue)
+                    returnValue = xbmcDialog.numeric(3, 'KodiELEC', strValue)
                     if returnValue != '':
                         if returnValue == '0.0.0.0':
                             selectedItem.setProperty('value', '')
@@ -312,7 +348,7 @@ class mainWindow(xbmcgui.WindowXMLDialog):
                     if strValue == 'None' or strValue == '':
                         strValue = '0'
                     xbmcDialog = xbmcgui.Dialog()
-                    returnValue = xbmcDialog.numeric(0, 'CoreELEC', strValue)
+                    returnValue = xbmcDialog.numeric(0, 'KodiELEC', strValue)
                     if returnValue != '':
                         selectedItem.setProperty('value', returnValue)
                 elif strTyp == 'bool':
@@ -332,56 +368,81 @@ class mainWindow(xbmcgui.WindowXMLDialog):
                         getattr(self.oe.dictModules[selectedMenuItem.getProperty('modul')], selectedItem.getProperty('action'
                                 ))(listItem=selectedItem)
                         self.emptyButtonLabels()
-                self.lastMenu = -1
-                self.onFocus(self.guiMenList)
-                self.setFocusId(controlID)
-                self.getControl(controlID).selectItem(selectedPosition)
+                if not self.visible:
+                    return
+                if controlID == self.guiList:
+                    module = self.oe.dictModules[selectedMenuItem.getProperty('modul')]
+                    loader = getattr(module, selectedMenuItem.getProperty('menuLoader'), None)
+                    if loader:
+                        loader(selectedMenuItem)
+                    control = self.getControl(controlID)
+                    if control.size():
+                        if self.getFocusId() != controlID:
+                            self.setFocusId(controlID)
+                    else:
+                        self.setFocusId(self.guiMenList)
             self.oe.dbg_log('oeWindows::onClick', 'exit_function', self.oe.LOGDEBUG)
         except Exception as e:
             self.oe.dbg_log('oeWindows.mainWindow::onClick(' + str(controlID) + ')', 'ERROR: (' + repr(e) + ')')
 
     def onUnload(self):
-        pass
+        self.visible = False
 
     def onFocus(self, controlID):
+        with self.menuLock:
+            self.updateFocus(controlID)
+
+    def updateFocus(self, controlID):
         try:
-            if controlID in self.guiLists:
-                currentEntry = self.getControl(controlID).getSelectedPosition()
-                selectedEntry = self.getControl(controlID).getSelectedItem()
+            if controlID in self.guiLists and controlID != self.guiMenList:
+                control = self.getControl(controlID)
+                if not control.size() or (controlID == self.guiList and not self.selectSetting(1)):
+                    self.setFocusId(self.guiMenList)
+                    return
+                selectedEntry = control.getSelectedItem()
+                if selectedEntry is None:
+                    return
+                currentEntry = control.getSelectedPosition()
+                self.categoryPositions[self.lastMenu] = currentEntry
                 if controlID == self.guiList:
                     self.setProperty('InfoText', selectedEntry.getProperty('InfoText'))
                 if currentEntry != self.lastGuiList:
                     self.lastGuiList = currentEntry
-                    if selectedEntry is not None:
-                        strHoover = selectedEntry.getProperty('hooverValidate')
-                        if strHoover != '':
-                            if hasattr(self.oe.dictModules[selectedEntry.getProperty('modul')], strHoover):
-                                self.emptyButtonLabels()
-                                getattr(self.oe.dictModules[selectedEntry.getProperty('modul')], strHoover)(selectedEntry)
+                    validator = selectedEntry.getProperty('hooverValidate')
+                    if validator:
+                        module = self.oe.dictModules[selectedEntry.getProperty('modul')]
+                        if hasattr(module, validator):
+                            self.emptyButtonLabels()
+                            getattr(module, validator)(selectedEntry)
             if controlID == self.guiMenList:
                 lastMenu = self.getControl(controlID).getSelectedPosition()
                 selectedMenuItem = self.getControl(controlID).getSelectedItem()
+                if selectedMenuItem is None:
+                    return
                 self.setProperty('InfoText', selectedMenuItem.getProperty('InfoText'))
-                if lastMenu != self.lastMenu:
-                    if self.lastListType == int(selectedMenuItem.getProperty('listTyp')):
-                        self.getControl(int(selectedMenuItem.getProperty('listTyp'))).setAnimations([('conditional',
-                                'effect=fade start=100 end=0 time=100 condition=True')])
-                    self.getControl(1100).setAnimations([('conditional', 'effect=fade start=0 end=0 time=1 condition=True')])
-                    self.getControl(1200).setAnimations([('conditional', 'effect=fade start=0 end=0 time=1 condition=True')])
-                    self.getControl(1300).setAnimations([('conditional', 'effect=fade start=0 end=0 time=1 condition=True')])
-                    self.getControl(1900).setAnimations([('conditional', 'effect=fade start=0 end=0 time=1 condition=True')])
-                    self.lastModul = selectedMenuItem.getProperty('Modul')
-                    self.lastMenu = lastMenu
-                    for btn in self.buttons:
-                        self.getControl(self.buttons[btn]['id']).setVisible(False)
-                    strMenuLoader = selectedMenuItem.getProperty('menuLoader')
-                    objList = self.getControl(int(selectedMenuItem.getProperty('listTyp')))
-                    self.getControl(controlID).controlRight(objList)
-                    if strMenuLoader != '':
-                        if hasattr(self.oe.dictModules[selectedMenuItem.getProperty('modul')], strMenuLoader):
-                            getattr(self.oe.dictModules[selectedMenuItem.getProperty('modul')], strMenuLoader)(selectedMenuItem)
-                    self.getControl(int(selectedMenuItem.getProperty('listTyp'))).setAnimations([('conditional',
-                            'effect=fade start=0 end=100 time=100 condition=true')])
+                self.setProperty('CategoryLabel', selectedMenuItem.getLabel())
+                if lastMenu == self.lastMenu:
+                    return
+                self.lastModul = selectedMenuItem.getProperty('Modul')
+                self.lastMenu = lastMenu
+                self.lastGuiList = -1
+                self.lastListType = int(selectedMenuItem.getProperty('listTyp'))
+                self.emptyButtonLabels()
+                menuLoader = selectedMenuItem.getProperty('menuLoader')
+                module = self.oe.dictModules[selectedMenuItem.getProperty('modul')]
+                if menuLoader and hasattr(module, menuLoader):
+                    getattr(module, menuLoader)(selectedMenuItem)
+                if self.lastListType != self.guiOther:
+                    control = self.getControl(self.lastListType)
+                    if control.size():
+                        position = self.categoryPositions.get(lastMenu, 0)
+                        control.selectItem(min(position, control.size() - 1))
+                        if self.lastListType == self.guiList:
+                            self.selectSetting(1)
+                    self.getControl(controlID).controlRight(control)
+                else:
+                    menu = self.getControl(controlID)
+                    menu.controlRight(menu)
         except Exception as e:
             self.oe.dbg_log('oeWindows.mainWindow::onFocus(' + repr(controlID) + ')', 'ERROR: (' + repr(e) + ')')
 

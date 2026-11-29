@@ -20,4 +20,4 @@ try:
     sock.send(bytes('openConfigurationWindow', 'utf-8'))
     sock.close()
 except Exception as e:
-    xbmc.executebuiltin('Notification("CoreELEC", "%s", 5000, "%s/icon.png")' % (_(32390), __media__))
+    xbmc.executebuiltin('Notification("KodiELEC", "%s", 5000, "%s/icon.png")' % (_(32390), __media__))

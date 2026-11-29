@@ -52,6 +52,7 @@ listObject = {
     'list': 1100,
     'netlist': 1200,
     'btlist': 1300,
+    'usblist': 1600,
     'other': 1900,
     'test': 900,
     }
@@ -235,7 +236,7 @@ class ProgressDialog:
     def getSpeed(self):
         return self.speed
 
-    def open(self, heading='CoreELEC', line1='', line2='', line3=''):
+    def open(self, heading='KodiELEC', line1='', line2='', line3=''):
         self.dialog = xbmcgui.DialogProgress()
         self.dialog.create(heading, '%s\n%s\n%s' % (line1, line2, line3))
         self.reset()
@@ -744,7 +745,7 @@ def openReleaseNotes():
     global winOeMain, __cwd__, __oe__
     try:
         RNOTES = load_file('/etc/release-notes')
-        RNOTES_TITLE = 'Release Notes: CoreELEC %s' % VERSION
+        RNOTES_TITLE = 'Release Notes: KodiELEC %s' % VERSION
 
         #TODO: fix so this can be done in a way that doesn't leave blank line
         regex = '\[TITLE\](.*?)\[\/TITLE\]'
@@ -992,7 +993,7 @@ def split_dialog_text(text):
 
 def reboot_counter(seconds=10, title=' '):
     reboot_dlg = xbmcgui.DialogProgress()
-    reboot_dlg.create('CoreELEC %s' % title, ' ')
+    reboot_dlg.create('KodiELEC %s' % title, ' ')
     reboot_dlg.update(0)
     wait_time = seconds
     while seconds >= 0 and not (reboot_dlg.iscanceled() or xbmcm.abortRequested()):
