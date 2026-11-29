@@ -121,7 +121,7 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "Включение службы Bluetooth"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
 msgstr ""
 
 msgctxt "#722"
@@ -658,7 +658,7 @@ msgstr "Изменить установки PIN для настроек @DISTRON
 
 msgctxt "#32196"
 msgid "About"
-msgstr "Об CoreELEC"
+msgstr "Об KodiELEC"
 
 msgctxt "#32198"
 msgid "SSID"

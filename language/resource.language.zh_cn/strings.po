@@ -53,8 +53,8 @@ msgid "Architecture: "
 msgstr "硬件结构："
 
 msgctxt "#609"
-msgid "CoreELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
-msgstr "CoreELEC 由一群全球 Linux 和 Kodi 爱好者组成的团队创建，他们贡献时间和精力来管理项目、编写代码并提供支持。我们在创造它的过程中乐在其中，也希望您在使用时能享受乐趣！"
+msgid "KodiELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
+msgstr "KodiELEC 由一群全球 Linux 和 Kodi 爱好者组成的团队创建，他们贡献时间和精力来管理项目、编写代码并提供支持。我们在创造它的过程中乐在其中，也希望您在使用时能享受乐趣！"
 
 msgctxt "#610"
 msgid "[B]Support[/B] is provided via our forum:[CR]https://discourse.coreelec.org[CR][CR][B]Documentation[/B] can be read at our website:[CR]https://coreelec.org[CR][CR][B]Wiki[/B] can be read at our website:[CR]https://wiki.coreelec.org[CR][CR][B]Code[/B] can be found on GitHub:[CR]https://github.com/CoreELEC[CR][CR]"
@@ -129,8 +129,8 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "设置为“开启”可启用蓝牙服务"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
-msgstr "向 https://paste.coreelec.org 发送不带日志的 CoreELEC 调试信息，并显示短链接"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgstr "向 https://paste.coreelec.org 发送不带日志的 KodiELEC 调试信息，并显示短链接"
 
 msgctxt "#722"
 msgid "Create a tar archive containing all @DISTRONAME@ and Kodi configuration settings, databases and thumbnail content. Backup files will be stored in /storage/backup/"
@@ -1187,8 +1187,8 @@ msgid "** SAFE MODE! ** SAFE MODE! ** SAFE MODE! **"
 msgstr "** 安全模式！ ** 安全模式！ ** 安全模式！ **"
 
 msgctxt "#32394"
-msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > CoreELEC > System > Submit Log."
-msgstr "由于 Kodi 频繁崩溃，@DISTRONAME@ 已临时进入安全模式。[CR][CR]您现在可以通过启用 SSH 或 Samba 调查崩溃原因。[CR][CR]您可以通过 “/storage/.kodi.FAILED”和 Samba “Kodi-Failed” 共享访问您的原始 Kodi 安装。[CR][CR]重新启动将返回到您的原始 Kodi 安装。[CR][CR]如需进一步帮助，请访问 https://discourse.coreelec.org。在论坛发帖时，请包含崩溃日志链接，您可通过以下路径查看日志：设置 > CoreELEC > 系统 > 提交日志。"
+msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > KodiELEC > System > Submit Log."
+msgstr "由于 Kodi 频繁崩溃，@DISTRONAME@ 已临时进入安全模式。[CR][CR]您现在可以通过启用 SSH 或 Samba 调查崩溃原因。[CR][CR]您可以通过 “/storage/.kodi.FAILED”和 Samba “Kodi-Failed” 共享访问您的原始 Kodi 安装。[CR][CR]重新启动将返回到您的原始 Kodi 安装。[CR][CR]如需进一步帮助，请访问 https://discourse.coreelec.org。在论坛发帖时，请包含崩溃日志链接，您可通过以下路径查看日志：设置 > KodiELEC > 系统 > 提交日志。"
 
 msgctxt "#32395"
 msgid "Firewall"
@@ -1384,8 +1384,8 @@ msgid "Inject Bootloader BL30 Blob..."
 msgstr "注入引导加载程序 BL30 Blob..."
 
 msgctxt "#33516"
-msgid "[B][COLOR red]Note: This will modify the firmware on your device.[/COLOR][/B][CR]The BL30 bootloader blob has been customized by the CoreELEC Team to support all features used to wake a device from a suspend or power off state!"
-msgstr "[B][COLOR RED]注意：这将修改您设备上的固件。[/COLOR][/B][CR]CoreELEC 团队已自定义 BL30 引导加载程序 BLOB，以支持用于将设备从挂起或关闭状态唤醒的所有功能！"
+msgid "[B][COLOR red]Note: This will modify the firmware on your device.[/COLOR][/B][CR]The BL30 bootloader blob has been customized by the KodiELEC Team to support all features used to wake a device from a suspend or power off state!"
+msgstr "[B][COLOR RED]注意：这将修改您设备上的固件。[/COLOR][/B][CR]KodiELEC 团队已自定义 BL30 引导加载程序 BLOB，以支持用于将设备从挂起或关闭状态唤醒的所有功能！"
 
 msgctxt "#33517"
 msgid "Finished update of the BL30 on internal eMMC.[CR]A reboot is now required!"

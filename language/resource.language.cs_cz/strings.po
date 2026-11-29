@@ -47,8 +47,8 @@ msgid "Architecture: "
 msgstr "Architektura:"
 
 msgctxt "#609"
-msgid "CoreELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
-msgstr "CoreELEC je vytvořen globálním týmem nadšenců pro Linux a Kodi, kteří přispívají svým časem a úsilím ke správě projektu, psaní kódu a poskytování podpory. Baví nás to vyrábět. Doufáme, že se s jeho používáním budete bavit!"
+msgid "KodiELEC is created by a global team of Linux and Kodi enthusiasts who contribute time and effort to manage the project, write code, and provide support. We have fun making it. We hope you have fun using it!"
+msgstr "KodiELEC je vytvořen globálním týmem nadšenců pro Linux a Kodi, kteří přispívají svým časem a úsilím ke správě projektu, psaní kódu a poskytování podpory. Baví nás to vyrábět. Doufáme, že se s jeho používáním budete bavit!"
 
 msgctxt "#610"
 msgid "[B]Support[/B] is provided via our forum:[CR]https://discourse.coreelec.org[CR][CR][B]Documentation[/B] can be read at our website:[CR]https://coreelec.org[CR][CR][B]Wiki[/B] can be read at our website:[CR]https://wiki.coreelec.org[CR][CR][B]Code[/B] can be found on GitHub:[CR]https://github.com/CoreELEC[CR][CR]"
@@ -139,8 +139,8 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "Nastavte do polohy [I]povoleno[/I] pro povolení služby Bluetooth"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
-msgstr "Odeslat informace o ladění CoreELEC bez protokolů na https://paste.coreelec.org a zobrazit krátkou adresu URL"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgstr "Odeslat informace o ladění KodiELEC bez protokolů na https://paste.coreelec.org a zobrazit krátkou adresu URL"
 
 msgctxt "#722"
 msgid ""
@@ -1260,8 +1260,8 @@ msgid "** SAFE MODE! ** SAFE MODE! ** SAFE MODE! **"
 msgstr "** NOUZOVÝ REŽIM! ** NOUZOVÝ REŽIM! ** NOUZOVÝ REŽIM! **"
 
 msgctxt "#32394"
-msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > CoreELEC > System > Submit Log."
-msgstr "@DISTRONAME@ byl z důvodu opakovaných pádů Kodi dočasně spuštěn v nouzovém režimu.[CR][CR]Můžete prověřit příčiny pádů povolením SSH nebo Samby (SMB).[CR][CR]Vaše původní instalace Kodi je přístupná přes „/storage/.kodi.FAILED“ a sdílenou složku Samba – „Kodi-Failed“.[CR][CR]Restartováním se vrátíte k původní instalaci Kodi.[CR][CR]Pokud potřebujete další pomoc, navštivte https://discourse.coreelec.org. Při přispívání do fóra prosím uveďte adresu protokolu o pádu, kterou získáte klepnutím na volbu Protokol o pádu v Nastavení > CoreElec > Systém > Odeslat protokol."
+msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > KodiELEC > System > Submit Log."
+msgstr "@DISTRONAME@ byl z důvodu opakovaných pádů Kodi dočasně spuštěn v nouzovém režimu.[CR][CR]Můžete prověřit příčiny pádů povolením SSH nebo Samby (SMB).[CR][CR]Vaše původní instalace Kodi je přístupná přes „/storage/.kodi.FAILED“ a sdílenou složku Samba – „Kodi-Failed“.[CR][CR]Restartováním se vrátíte k původní instalaci Kodi.[CR][CR]Pokud potřebujete další pomoc, navštivte https://discourse.coreelec.org. Při přispívání do fóra prosím uveďte adresu protokolu o pádu, kterou získáte klepnutím na volbu Protokol o pádu v Nastavení > KodiELEC > Systém > Odeslat protokol."
 
 msgctxt "#32395"
 msgid "Firewall"
@@ -1440,8 +1440,8 @@ msgid "Inject Bootloader BL30 Blob..."
 msgstr ""
 
 msgctxt "#33516"
-msgid "[B][COLOR red]Note: This will modify the firmware on your device.[/COLOR][/B][CR]The BL30 bootloader blob has been customized by the CoreELEC Team to support all features used to wake a device from a suspend or power off state!"
-msgstr "[B][COLOR red]Poznámka: Tím se upraví firmware na vašem zařízení.[/COLOR][/B][CR]BL30 bootloader blob byl upraven týmem CoreELEC tak, aby podporoval všechny funkce používané k probuzení zařízení ze stavu spánku nebo vypnutí!"
+msgid "[B][COLOR red]Note: This will modify the firmware on your device.[/COLOR][/B][CR]The BL30 bootloader blob has been customized by the KodiELEC Team to support all features used to wake a device from a suspend or power off state!"
+msgstr "[B][COLOR red]Poznámka: Tím se upraví firmware na vašem zařízení.[/COLOR][/B][CR]BL30 bootloader blob byl upraven týmem KodiELEC tak, aby podporoval všechny funkce používané k probuzení zařízení ze stavu spánku nebo vypnutí!"
 
 msgctxt "#33517"
 msgid "Finished update of the BL30 on internal eMMC.[CR]A reboot is now required!"

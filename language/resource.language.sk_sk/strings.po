@@ -107,8 +107,8 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "Nastavte na ON pre povolenie služby Bluetooth"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
-msgstr "Nahrať informácie ladenia CoreELEC bez protokolov na https://paste.coreelec.org a zobraziť krátku adresu URL"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgstr "Nahrať informácie ladenia KodiELEC bez protokolov na https://paste.coreelec.org a zobraziť krátku adresu URL"
 
 msgctxt "#722"
 msgid "Create a tar archive containing all @DISTRONAME@ and Kodi configuration settings, databases and thumbnail content. Backup files will be stored in /storage/backup/"

@@ -123,8 +123,8 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "Kapcsold BE-re a Bluetooth engedélyezéséhez"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
-msgstr "Küldd el a CoreELEC hibakeresési információkat naplók nélkül a https://paste.coreelec.org címre, és jelenítse meg a rövid URL-t"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgstr "Küldd el a KodiELEC hibakeresési információkat naplók nélkül a https://paste.coreelec.org címre, és jelenítse meg a rövid URL-t"
 
 msgctxt "#722"
 msgid "Create a tar archive containing all @DISTRONAME@ and Kodi configuration settings, databases and thumbnail content. Backup files will be stored in /storage/backup/"
@@ -199,8 +199,8 @@ msgid "Set the password for Samba sharing"
 msgstr "Samba megosztás jelszavának megadása"
 
 msgctxt "#742"
-msgid "Set to ON to enable the embedded SSH server. The SSH console can be accessed with username 'root' and password 'coreelec'."
-msgstr "Állíts BE-re a beépített SSH szerver engedélyezéséhez. Az SSH konzol 'root' felhasználóval érhető el a jelszava 'coreelec'."
+msgid "Set to ON to enable the embedded SSH server. The SSH console can be accessed with username 'root' and password 'KodiELEC'."
+msgstr "Állíts BE-re a beépített SSH szerver engedélyezéséhez. Az SSH konzol 'root' felhasználóval érhető el a jelszava 'KodiELEC'."
 
 msgctxt "#743"
 msgid "Set to ON if you have copied private SSH keys to your HTPC and would like to improve security by disabling SSH username and password authentication."
@@ -1169,7 +1169,7 @@ msgstr "** CSÖKKENTETT MÓD! ** CSÖKKENTETT MÓD! ** CSÖKKENTETT MÓD! **"
 
 msgctxt "#32394"
 msgid "@DISTRONAME@ has temporarily started in safe mode due to repeated Kodi crashes.[CR][CR]You may now investigate the cause of the crashes by enabling ssh or Samba.[CR][CR]Your original Kodi installation can be accessed via \"/storage/.kodi.FAILED\" and the Samba \"Kodi-Failed\" share.[CR][CR]Rebooting will return to your original Kodi installation.[CR][CR]Go to https://discourse.coreelec.org if you require further assistance. When posting to the forum include the link to your crash log which can be viewed by clicking the crash log option in Settings > @DISTRONAME@ > System > Submit Log."
-msgstr "A @DISTRONAME@ a Kodi ismétlődő összeomlása miatt ideiglenesen csökkentett módban indult.[CR][CR]Mostantól kivizsgálhatja az összeomlások okát az ssh vagy a Samba engedélyezésével.[CR][CR]Az eredeti Kodi-telepítés a következőn érhető el: \"/storage/.kodi.FAILED\" és a Samba \"Kodi-Failed\" megosztáson.[CR][CR]Az újraindítás visszatér az eredeti Kodi-telepítéshez.[CR][CR]Lépjen a https:// oldalra. discourse.coreelec.org, ha további segítségre van szüksége. Amikor ír a fórumon, adja meg a hibanapló hivatkozását, amelyet a Beállítások > @DISTRONAME@ > Rendszer > Napló elküldése menüpont alatti összeomlási napló opcióra kattintva tekinthet meg."
+msgstr "A @DISTRONAME@ a Kodi ismétlődő összeomlása miatt ideiglenesen csökkentett módban indult.[CR][CR]Mostantól kivizsgálhatja az összeomlások okát az ssh vagy a Samba engedélyezésével.[CR][CR]Az eredeti Kodi-telepítés a következőn érhető el: \"/storage/.kodi.FAILED\" és a Samba \"Kodi-Failed\" megosztáson.[CR][CR]Az újraindítás visszatér az eredeti Kodi-telepítéshez.[CR][CR]Lépjen a https:// oldalra. discourse.KodiELEC.org, ha további segítségre van szüksége. Amikor ír a fórumon, adja meg a hibanapló hivatkozását, amelyet a Beállítások > @DISTRONAME@ > Rendszer > Napló elküldése menüpont alatti összeomlási napló opcióra kattintva tekinthet meg."
 
 msgctxt "#32395"
 msgid "Firewall"

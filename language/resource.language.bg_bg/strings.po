@@ -121,7 +121,7 @@ msgid "Set to ON to enable the Bluetooth service"
 msgstr "Включете за да активирате Bluetooth"
 
 msgctxt "#721"
-msgid "Send CoreELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
+msgid "Send KodiELEC debug info without logs to https://paste.coreelec.org, and display the short URL"
 msgstr ""
 
 msgctxt "#722"
@@ -222,7 +222,7 @@ msgctxt "#743"
 msgid ""
 "Set to ON if you have copied private SSH keys to your HTPC and would like to"
 " improve security by disabling SSH username and password authentication."
-msgstr "Включете ако сте копирали частните SSH ключове в CoreELEC системата и желаете да повишите нивото на сигурност, като избегнете ползването на потребителско име и парола."
+msgstr "Включете ако сте копирали частните SSH ключове в KodiELEC системата и желаете да повишите нивото на сигурност, като избегнете ползването на потребителско име и парола."
 
 msgctxt "#744"
 msgid ""

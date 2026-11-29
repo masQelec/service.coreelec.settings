@@ -306,7 +306,6 @@ class connmanService(object):
                             for setting in self.struct[value]['settings']:
                                 if int(setting) < len(self.service_properties[key]):
                                     self.struct[value]['settings'][setting]['value'] = self.service_properties[key][int(setting)]
-            self.winOeCon.show()
             for strEntry in sorted(self.struct, key=lambda x: self.struct[x]['order']):
                 dictProperties = {
                     'modul': 'connmanNetworkConfig',
@@ -979,19 +978,12 @@ class connman:
             dbusConnmanManager = dbus.Interface(self.oe.dbusSystemBus.get_object('net.connman', '/'), 'net.connman.Manager')
             dbusServices = dbusConnmanManager.GetServices()
             dbusConnmanManager = None
-            rebuildList = 0
-            if len(dbusServices) != len(self.listItems) or force:
-                rebuildList = 1
-                self.oe.winOeMain.getControl(int(self.oe.listObject['netlist'])).reset()
-            else:
-                for (dbusServicePath, dbusServiceValues) in dbusServices:
-                    if dbusServicePath not in self.listItems:
-                        rebuildList = 1
-                        self.oe.winOeMain.getControl(int(self.oe.listObject['netlist'])).reset()
-                        break
+            service_paths = {path for path, _ in dbusServices}
+            rebuildList = force or service_paths != self.listItems.keys()
+            newItems = {}
             for (dbusServicePath, dbusServiceProperties) in dbusServices:
                 dictProperties = {}
-                if rebuildList == 1:
+                if rebuildList:
                     if 'Name' in dbusServiceProperties:
                         apName = dbusServiceProperties['Name']
                     else:
@@ -1025,13 +1017,16 @@ class connman:
                                 result = str('0')
                             else:
                                 result = str('-1')
-                        if rebuildList == 1:
+                        if rebuildList:
                             dictProperties[value] = result
                         else:
                             if self.listItems[dbusServicePath] != None:
                                 self.listItems[dbusServicePath].setProperty(value, result)
-                if rebuildList == 1:
-                    self.listItems[dbusServicePath] = self.oe.winOeMain.addConfigItem(apName, dictProperties, self.oe.listObject['netlist'])
+                if rebuildList:
+                    newItems[dbusServicePath] = self.oe.winOeMain.createConfigItem(apName, dictProperties)
+            if rebuildList:
+                self.oe.winOeMain.replaceConfigItems(self.oe.listObject['netlist'], list(newItems.values()))
+                self.listItems = newItems
             self.oe.set_busy(0)
             self.oe.dbg_log('connman::menu_connections', 'exit_function', self.oe.LOGDEBUG)
         except Exception as e:
