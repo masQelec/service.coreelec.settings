@@ -796,7 +796,13 @@ def openConfigurationWindow():
 
         if match == True:
             winOeMain = oeWindows.mainWindow('service-CoreELEC-Settings-mainWindow.xml', __cwd__, 'Default', oeMain=__oe__)
-            winOeMain.doModal()
+            # Cloud masQelec must not replace Settings while this panel is open.
+            panel_window = xbmcgui.Window(10000)
+            panel_window.setProperty('MasQelec.SettingsPanelOpen', '1')
+            try:
+                winOeMain.doModal()
+            finally:
+                panel_window.clearProperty('MasQelec.SettingsPanelOpen')
             for strModule in dictModules:
                 dictModules[strModule].exit()
             winOeMain = None
