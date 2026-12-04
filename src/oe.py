@@ -968,6 +968,11 @@ def load_modules():
         for file_name in sorted(os.listdir(__cwd__ + '/resources/lib/modules')):
             if not file_name.startswith('__') and (file_name.endswith('.py') or file_name.endswith('.pyc')):
                 (name, ext) = file_name.split('.')
+                # Firmware updates are managed exclusively
+                # by service.cloud.masqelec.
+                # Ignore obsolete source and bytecode modules.
+                if name == 'updates':
+                    continue
                 dict_names[name] = None
         for module_name in dict_names:
             try:

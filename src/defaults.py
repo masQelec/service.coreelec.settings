@@ -84,14 +84,8 @@ system = {
     'RESTORE_DIR': '/storage/.restore/',
     }
 
-updates = {
-    'ENABLED': not os.path.exists('/dev/.update_disabled'),
-    'UPDATE_REQUEST_URL': 'https://update.coreelec.org/updates.php',
-    'UPDATE_DOWNLOAD_URL': 'https://%s/%s/%s',
-    'LOCAL_UPDATE_DIR': '/storage/.update/',
-
-    'RPI_FLASHING_TRIGGER': '/storage/.rpi_flash_firmware',
-    }
+# Firmware is managed exclusively by Cloud masQelec.
+updates = {'ENABLED': False}
 
 about = {'ENABLED': True}
 
