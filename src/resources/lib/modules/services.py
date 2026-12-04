@@ -117,7 +117,6 @@ class services:
                             'action': 'initialize_samba',
                             'type': 'multivalue',
                             'values': [
-                                'SMB1',
                                 'SMB2',
                                 'SMB3',
                                 ],
@@ -134,7 +133,6 @@ class services:
                             'action': 'initialize_samba',
                             'type': 'multivalue',
                             'values': [
-                                'SMB1',
                                 'SMB2',
                                 'SMB3',
                                 ],
@@ -407,11 +405,17 @@ class services:
                 self.struct['samba']['settings']['samba_username']['value'] = self.oe.get_service_option('samba', 'SAMBA_USERNAME',
                         self.D_SAMBA_USERNAME).replace('"', '')
                 self.struct['samba']['settings']['samba_password']['value'] = self.oe.get_service_option('samba', 'SAMBA_PASSWORD',
-                        self.D_SAMBA_PASSWORD).replace('"', '')
+                        self.D_SAMBA_PASSWORD).removeprefix('"').removesuffix('"')
                 self.struct['samba']['settings']['samba_minprotocol']['value'] = self.oe.get_service_option('samba', 'SAMBA_MINPROTOCOL',
                         self.D_SAMBA_MINPROTOCOL).replace('"', '')
                 self.struct['samba']['settings']['samba_maxprotocol']['value'] = self.oe.get_service_option('samba', 'SAMBA_MAXPROTOCOL',
                         self.D_SAMBA_MAXPROTOCOL).replace('"', '')
+                smb_settings = self.struct['samba']['settings']
+                for key, fallback in (('samba_minprotocol', 'SMB2'), ('samba_maxprotocol', 'SMB3')):
+                    if smb_settings[key]['value'] not in ('SMB2', 'SMB3'):
+                        smb_settings[key]['value'] = fallback
+                if smb_settings['samba_minprotocol']['value'] == 'SMB3':
+                    smb_settings['samba_maxprotocol']['value'] = 'SMB3'
                 self.struct['samba']['settings']['samba_autoshare']['value'] = self.oe.get_service_option('samba', 'SAMBA_AUTOSHARE',
                         self.D_SAMBA_AUTOSHARE).replace('true', '1').replace('false', '0').replace('"', '')
             else:

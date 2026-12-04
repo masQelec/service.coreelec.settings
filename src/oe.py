@@ -393,9 +393,9 @@ def get_service_option(service, option, default=None):
         if os.path.exists(conf_file_name):
             with open(conf_file_name, 'r') as conf_file:
                 for line in conf_file:
-                    if option in line:
-                        if '=' in line:
-                            default = line.strip().split('=')[-1]
+                    name, sep, value = line.strip().partition('=')
+                    if sep and name == option:
+                        default = value
         return default
     except Exception as e:
         dbg_log('oe::get_service_option', 'ERROR: (' + repr(e) + ')')
@@ -415,7 +415,9 @@ def set_service(service, options, state):
     try:
         dbg_log('oe::set_service', 'enter_function', LOGDEBUG)
         dbg_log('oe::set_service::service', repr(service), LOGDEBUG)
-        dbg_log('oe::set_service::options', repr(options), LOGDEBUG)
+        safe_options = {key: ('<redacted>' if key == 'SAMBA_PASSWORD' else value)
+                        for key, value in options.items()}
+        dbg_log('oe::set_service::options', repr(safe_options), LOGDEBUG)
         dbg_log('oe::set_service::state', repr(state), LOGDEBUG)
         config = {}
         changed = False
@@ -434,9 +436,19 @@ def set_service(service, options, state):
                 cfo = '%s/services/%s.disabled' % (CONFIG_CACHE, service)
             if os.path.exists(cfo) and not cfo == cfn:
                 os.remove(cfo)
-            with open(cfn, 'w') as cf:
-                for option in options:
-                    cf.write('%s=%s\n' % (option, options[option]))
+            if service == 'samba':
+                if any('\n' in value or '\r' in value or '\x00' in value
+                       for value in options.values()):
+                    raise ValueError('Invalid Samba option')
+                fd = os.open(cfn, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+                with os.fdopen(fd, 'w') as cf:
+                    os.fchmod(cf.fileno(), 0o600)
+                    for option in options:
+                        cf.write('%s=%s\n' % (option, options[option]))
+            else:
+                with open(cfn, 'w') as cf:
+                    for option in options:
+                        cf.write('%s=%s\n' % (option, options[option]))
         else:
 
         # Service Disabled

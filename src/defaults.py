@@ -52,7 +52,7 @@ services = {
     'D_SAMBA_PASSWORD': 'coreelec',
     'D_SAMBA_MINPROTOCOL': 'SMB2',
     'D_SAMBA_MAXPROTOCOL': 'SMB3',
-    'D_SAMBA_AUTOSHARE': '1',
+    'D_SAMBA_AUTOSHARE': '0',
     'SSH_DAEMON': '/usr/sbin/sshd',
     'OPT_SSH_NOPASSWD': "-o 'PasswordAuthentication no'",
     'D_SSH_DISABLE_PW_AUTH': '0',
