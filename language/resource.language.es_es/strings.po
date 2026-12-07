@@ -1573,3 +1573,7 @@ msgstr "Ya puedes retirar {}."
 msgctxt "#33025"
 msgid "The USB could not be ejected safely. Close files and stop recordings before trying again."
 msgstr "No se pudo expulsar el USB de forma segura. Cierra los archivos y detén las grabaciones antes de volver a intentarlo."
+
+msgctxt "#33026"
+msgid "Mount failed: {}"
+msgstr "Error al montar: {}"
