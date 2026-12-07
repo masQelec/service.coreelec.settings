@@ -7,6 +7,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 from threading import Thread
 
 import xbmc
@@ -58,7 +59,7 @@ USB_MEDIA_ROOTS = ('/media/', '/var/media/')
 
 # Formatter names, arguments, blkid type and compatible mount drivers.
 FORMATS = {
-    'ext4': (('mkfs.ext4',), (), 'ext4', ('ext4',)),
+    'ext4': (('mkfs.ext4',), ('-O', '^orphan_file'), 'ext4', ('ext4',)),
     'FAT32': (('mkfs.vfat', 'mkfs.fat', 'mkdosfs'), ('-F', '32'), 'vfat', ('vfat',)),
     'exFAT': (('mkfs.exfat', 'mkexfatfs'), (), 'exfat', ('exfat', 'fuseblk')),
     'NTFS': (('mkfs.ntfs', 'mkntfs'), ('-Q',), 'ntfs', ('ntfs3', 'ntfs', 'fuseblk')),
@@ -106,6 +107,7 @@ class storage:
         self.oe = oeMain
         self.watched_window = None
         self.snapshot = None
+        self.mount_status_cache = {}
 
     def load_menu(self, menuItem):
         window = self.oe.winOeMain
@@ -192,11 +194,53 @@ class storage:
                     self.display_size(stats.f_bavail * stats.f_frsize))
             except OSError:
                 pass
+        else:
+            failure = self.mount_failure(volume)
+            if failure:
+                props['location'] = self.oe._(33026).format(failure)
         if filesystem:
             display_type = {'vfat': properties.get('ID_FS_VERSION', 'FAT'),
                             'ntfs': 'NTFS', 'exfat': 'exFAT'}.get(filesystem, filesystem)
             props['filesystem'] = self.oe._(33019).format(display_type)
         return props
+
+    def mount_failure(self, volume):
+        device = f'/dev/{volume.name}'
+        cached = self.mount_status_cache.get(device)
+        now = time.monotonic()
+        if cached and cached[0] > now:
+            return cached[1]
+
+        unit = f'udevil-mount@{device.replace("/", "-")}.service'
+        try:
+            status = subprocess.run(
+                ['/usr/bin/systemctl', 'show', '-p', 'ActiveState', '-p', 'Result',
+                 '-p', 'ExecMainStatus', '--', unit],
+                capture_output=True, text=True, timeout=2)
+            values = dict(line.split('=', 1) for line in status.stdout.splitlines()
+                          if '=' in line)
+            if status.returncode or values.get('ActiveState') != 'failed':
+                failure = ''
+            else:
+                result = values.get('ExecMainStatus', '')
+                failure = f'exit {result}' if result.isdecimal() else values.get('Result', '')
+                try:
+                    journal = subprocess.run(
+                        ['/usr/bin/journalctl', '-u', unit, '-n', '8', '--no-pager', '-o', 'cat'],
+                        capture_output=True, text=True, timeout=2)
+                    lines = [line.strip() for line in journal.stdout.splitlines()
+                             if line.strip() and not line.startswith(('Starting ', 'Failed to start ', 'Stopped '))]
+                    if journal.returncode == 0 and lines:
+                        reason = ''.join(char for char in lines[-1] if char.isprintable())[:96]
+                        if reason:
+                            failure = reason
+                except (OSError, subprocess.SubprocessError):
+                    pass
+        except (OSError, subprocess.SubprocessError):
+            failure = ''
+
+        self.mount_status_cache[device] = (now + 5, failure)
+        return failure
 
     def open_volume(self, listItem):
         dialog = xbmcgui.Dialog()
@@ -350,6 +394,9 @@ class storage:
                     if metadata.get('TYPE') != probe_type or (
                             format_name == 'FAT32' and metadata.get('VERSION') != 'FAT32'):
                         raise OSError(f'{format_name} verification failed')
+                    if format_name == 'ext4' and 'orphan_file' in self.probe_ext4_features(
+                            pinned_device, fd):
+                        raise OSError('ext4 orphan_file feature is not supported')
                 else:
                     progress.update(33, title, self.oe._(33006))
                     try:
@@ -382,6 +429,18 @@ class storage:
                                 '-o', 'export', device], pass_fds=(fd,),
                                capture_output=True, text=True, check=True)
         return dict(line.split('=', 1) for line in probe.stdout.splitlines() if '=' in line)
+
+    @staticmethod
+    def probe_ext4_features(device, fd):
+        formatter = shutil.which('tune2fs')
+        if not formatter:
+            raise OSError('ext4 feature verification is unavailable')
+        probe = subprocess.run([formatter, '-l', device], pass_fds=(fd,),
+                               capture_output=True, text=True, check=True)
+        match = re.search(r'^Filesystem features:\s*(.*)$', probe.stdout, re.MULTILINE)
+        if not match:
+            raise OSError('ext4 feature verification failed')
+        return set(match.group(1).split())
 
     def clean_files(self, disk, target, expected_identity, fd, filesystem):
         # Use a private mount so Tvheadend cannot start a new recording during deletion.

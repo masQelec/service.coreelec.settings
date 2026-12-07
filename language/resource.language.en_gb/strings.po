@@ -1570,3 +1570,7 @@ msgstr ""
 msgctxt "#33025"
 msgid "The USB could not be ejected safely. Close files and stop recordings before trying again."
 msgstr ""
+
+msgctxt "#33026"
+msgid "Mount failed: {}"
+msgstr ""
